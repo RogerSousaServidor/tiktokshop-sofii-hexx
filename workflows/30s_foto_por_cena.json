@@ -1,8 +1,8 @@
 {
   "id": "wan22-t2v-foto-voz-lipsync",
   "revision": 1,
-  "last_node_id": 830,
-  "last_link_id": 680,
+  "last_node_id": 847,
+  "last_link_id": 690,
   "version": 0.4,
   "config": {},
   "extra": {
@@ -60,6 +60,18 @@
         500
       ],
       "color": "#8f3f3f",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "title": "5 · LIP SYNC — cenas 2 e 4 (cena 1 = plano aberto, cena 3 = sem rosto: sem lip sync)",
+      "bounding": [
+        -20,
+        3740,
+        1500,
+        420
+      ],
+      "color": "#8f3f8f",
       "font_size": 24,
       "flags": {}
     }
@@ -886,7 +898,7 @@
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "WORKFLOW ÁUDIO COM CORTES — 30 s COMPLETO (pronto para postar)\n\nANTES DE RODAR:\n1. Coloque o áudio de referência da Sofii (Sofii_audio_novo.m4a) em ComfyUI/input/. A voz é gerada aqui dentro (3 blocos Qwen3 TTS, cada um ≤ 20 s) e acelerada 1,08x.\n2. Coloque os efeitos (whoosh.wav, pop.wav, notificacao.wav...) em ComfyUI/input/sfx/. O node 🔊 toca `corte_sfx` sozinho em todo corte de cena (a cada 7,5 s) e aceita linhas extras: \"tempo, arquivo, volume\", onde tempo = segundos, blocoN (início do bloco de voz N), ou fim. Ex.: bloco3+0.2, pop.wav, 0.6. Mantenha `speed` igual ao do AudioSpeed (1,08).\n3. Coloque UMA FOTO POR CENA nos 4 nodes 📸 (cena 1 sem produto; cenas 2-4 com produto) e ajuste o prompt de movimento de cada cena.\n4. Queue. Saída: 720x1280, 30 fps, com voz + efeitos. Legenda: aplicar no TikTok.\n\nRequer o custom node audio_frames atualizado (setup.py/bootstrap.sh baixam do GitHub).\n\n———— ENGLISH ————\nFULL 30 s PROFILE (ready to post)\n1. Put the Sofii reference audio (Sofii_audio_novo.m4a) in ComfyUI/input/. The voice is generated inside this workflow (3 Qwen3 TTS blocks, each ≤ 20 s) and sped up 1.08x.\n2. Put sound effects in ComfyUI/input/sfx/. The 🔊 node plays `corte_sfx` automatically at every scene cut (every 7.5 s) and accepts extra lines: \"time, file, volume\", where time = seconds, blockN (start of voice block N) or fim (end). E.g.: bloco3+0.2, pop.wav, 0.6. Keep `speed` equal to the AudioSpeed value (1.08).\n3. Put ONE PHOTO PER SCENE in the 4 📸 nodes (scene 1 no product; scenes 2-4 with product) and adjust each scene's motion prompt.\n4. Queue. Output: 720x1280, 30 fps, voice + effects. Captions: add in TikTok.\nRequires the updated audio_frames custom node (setup.py/bootstrap.sh fetch it from GitHub)."
+        "WORKFLOW ÁUDIO COM CORTES — 30 s COMPLETO (pronto para postar)\n\nANTES DE RODAR:\n1. Coloque o áudio de referência da Sofii (Sofii_audio_novo.m4a) em ComfyUI/input/. A voz é gerada aqui dentro (3 blocos Qwen3 TTS, cada um ≤ 20 s) e acelerada 1,08x.\n2. Coloque os efeitos (whoosh.wav, pop.wav, notificacao.wav...) em ComfyUI/input/sfx/. O node 🔊 toca `corte_sfx` sozinho em todo corte de cena (a cada 7,5 s) e aceita linhas extras: \"tempo, arquivo, volume\", onde tempo = segundos, blocoN (início do bloco de voz N), ou fim. Ex.: bloco3+0.2, pop.wav, 0.6. Mantenha `speed` igual ao do AudioSpeed (1,08).\n3. Coloque UMA FOTO POR CENA nos 4 nodes 📸 (cena 1 sem produto; cenas 2-4 com produto) e ajuste o prompt de movimento de cada cena.\n4. Queue. Saída: 720x1280, 30 fps, com voz + efeitos. Legenda: aplicar no TikTok.\n\nRequer o custom node audio_frames atualizado (setup.py/bootstrap.sh baixam do GitHub).\n\n———— ENGLISH ————\nFULL 30 s PROFILE (ready to post)\n1. Put the Sofii reference audio (Sofii_audio_novo.m4a) in ComfyUI/input/. The voice is generated inside this workflow (3 Qwen3 TTS blocks, each ≤ 20 s) and sped up 1.08x.\n2. Put sound effects in ComfyUI/input/sfx/. The 🔊 node plays `corte_sfx` automatically at every scene cut (every 7.5 s) and accepts extra lines: \"time, file, volume\", where time = seconds, blockN (start of voice block N) or fim (end). E.g.: bloco3+0.2, pop.wav, 0.6. Keep `speed` equal to the AudioSpeed value (1.08).\n3. Put ONE PHOTO PER SCENE in the 4 📸 nodes (scene 1 no product; scenes 2-4 with product) and adjust each scene's motion prompt.\n4. Queue. Output: 720x1280, 30 fps, voice + effects. Captions: add in TikTok.\nRequires the updated audio_frames custom node (setup.py/bootstrap.sh fetch it from GitHub).\n\nLIP SYNC (grupo 5): LatentSync nas cenas 2 e 4, com a fatia de voz de cada cena (7,5625 s e 22,5625 s). Para desligar uma cena: selecione o node 👄 e Ctrl+B (bypass).\n\nLIP SYNC (group 5): LatentSync on scenes 2 and 4 using each scene's voice slice. To disable a scene: select the 👄 node and press Ctrl+B (bypass)."
       ]
     },
     {
@@ -1840,7 +1852,7 @@
           "type": "IMAGE",
           "slot_index": 0,
           "links": [
-            621
+            682
           ]
         }
       ],
@@ -2004,7 +2016,7 @@
           "type": "IMAGE",
           "slot_index": 0,
           "links": [
-            627
+            687
           ]
         }
       ],
@@ -2742,7 +2754,9 @@
           "type": "AUDIO",
           "slot_index": 0,
           "links": [
-            677
+            677,
+            681,
+            686
           ]
         }
       ],
@@ -2835,6 +2849,348 @@
         30.0,
         720,
         1280
+      ]
+    },
+    {
+      "id": 840,
+      "type": "AudioSlice",
+      "title": "🎙️ VOZ CENA 2 — fatia a partir de 7.5625 s (7,48 s)",
+      "pos": [
+        0,
+        3800
+      ],
+      "size": [
+        320,
+        110
+      ],
+      "color": "#2a4a4a",
+      "bgcolor": "#0a2a2a",
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 681
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            684
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AudioSlice"
+      },
+      "widgets_values": [
+        7.5625,
+        7.48
+      ]
+    },
+    {
+      "id": 841,
+      "type": "ConformFrames",
+      "title": "🎞️ CENA 2 16→25 fps (187 frames)",
+      "pos": [
+        360,
+        3800
+      ],
+      "size": [
+        300,
+        80
+      ],
+      "color": "#2a4a4a",
+      "bgcolor": "#0a2a2a",
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 682
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            683
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConformFrames"
+      },
+      "widgets_values": [
+        187
+      ]
+    },
+    {
+      "id": 842,
+      "type": "D_LatentSyncNode",
+      "title": "👄 LIP SYNC CENA 2 (Ctrl+B = desliga)",
+      "pos": [
+        700,
+        3800
+      ],
+      "size": [
+        320,
+        130
+      ],
+      "color": "#4a2a1a",
+      "bgcolor": "#2a1a0a",
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 683
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 684
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            685
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "D_LatentSyncNode"
+      },
+      "widgets_values": [
+        42,
+        "fixed"
+      ]
+    },
+    {
+      "id": 843,
+      "type": "ConformFrames",
+      "title": "🎞️ CENA 2 25→16 fps (120 frames)",
+      "pos": [
+        1060,
+        3800
+      ],
+      "size": [
+        300,
+        80
+      ],
+      "color": "#2a4a4a",
+      "bgcolor": "#0a2a2a",
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 685
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            621
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConformFrames"
+      },
+      "widgets_values": [
+        120
+      ]
+    },
+    {
+      "id": 844,
+      "type": "AudioSlice",
+      "title": "🎙️ VOZ CENA 4 — fatia a partir de 22.5625 s (7,48 s)",
+      "pos": [
+        0,
+        4000
+      ],
+      "size": [
+        320,
+        110
+      ],
+      "color": "#2a4a4a",
+      "bgcolor": "#0a2a2a",
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 686
+        }
+      ],
+      "outputs": [
+        {
+          "name": "AUDIO",
+          "type": "AUDIO",
+          "slot_index": 0,
+          "links": [
+            689
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "AudioSlice"
+      },
+      "widgets_values": [
+        22.5625,
+        7.48
+      ]
+    },
+    {
+      "id": 845,
+      "type": "ConformFrames",
+      "title": "🎞️ CENA 4 16→25 fps (187 frames)",
+      "pos": [
+        360,
+        4000
+      ],
+      "size": [
+        300,
+        80
+      ],
+      "color": "#2a4a4a",
+      "bgcolor": "#0a2a2a",
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 687
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            688
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConformFrames"
+      },
+      "widgets_values": [
+        187
+      ]
+    },
+    {
+      "id": 846,
+      "type": "D_LatentSyncNode",
+      "title": "👄 LIP SYNC CENA 4 (Ctrl+B = desliga)",
+      "pos": [
+        700,
+        4000
+      ],
+      "size": [
+        320,
+        130
+      ],
+      "color": "#4a2a1a",
+      "bgcolor": "#2a1a0a",
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 688
+        },
+        {
+          "name": "audio",
+          "type": "AUDIO",
+          "link": 689
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            690
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "D_LatentSyncNode"
+      },
+      "widgets_values": [
+        42,
+        "fixed"
+      ]
+    },
+    {
+      "id": 847,
+      "type": "ConformFrames",
+      "title": "🎞️ CENA 4 25→16 fps (120 frames)",
+      "pos": [
+        1060,
+        4000
+      ],
+      "size": [
+        300,
+        80
+      ],
+      "color": "#2a4a4a",
+      "bgcolor": "#0a2a2a",
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 690
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            627
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ConformFrames"
+      },
+      "widgets_values": [
+        120
       ]
     }
   ],
@@ -3361,7 +3717,7 @@
     ],
     [
       621,
-      504,
+      843,
       0,
       505,
       1,
@@ -3409,7 +3765,7 @@
     ],
     [
       627,
-      508,
+      847,
       0,
       509,
       1,
@@ -3662,6 +4018,86 @@
       813,
       3,
       "AUDIO"
+    ],
+    [
+      681,
+      362,
+      0,
+      840,
+      0,
+      "AUDIO"
+    ],
+    [
+      682,
+      504,
+      0,
+      841,
+      0,
+      "IMAGE"
+    ],
+    [
+      683,
+      841,
+      0,
+      842,
+      0,
+      "IMAGE"
+    ],
+    [
+      684,
+      840,
+      0,
+      842,
+      1,
+      "AUDIO"
+    ],
+    [
+      685,
+      842,
+      0,
+      843,
+      0,
+      "IMAGE"
+    ],
+    [
+      686,
+      362,
+      0,
+      844,
+      0,
+      "AUDIO"
+    ],
+    [
+      687,
+      508,
+      0,
+      845,
+      0,
+      "IMAGE"
+    ],
+    [
+      688,
+      845,
+      0,
+      846,
+      0,
+      "IMAGE"
+    ],
+    [
+      689,
+      844,
+      0,
+      846,
+      1,
+      "AUDIO"
+    ],
+    [
+      690,
+      846,
+      0,
+      847,
+      0,
+      "IMAGE"
     ]
   ]
 }

@@ -283,5 +283,56 @@ class ZoomPunch:
         return (out,)
 
 
-NODE_CLASS_MAPPINGS = {"AudioToVideoFrames": AudioToVideoFrames, "ResampleFrames": ResampleFrames, "AudioSpeed": AudioSpeed, "AudioSFXMix": AudioSFXMix, "ZoomPunch": ZoomPunch}
-NODE_DISPLAY_NAME_MAPPINGS = {"AudioToVideoFrames": "Audio → Video Frames (4n+1)", "ResampleFrames": "Resample Frames (fps → fps)", "AudioSpeed": "Audio Speed (pitch preservado)", "AudioSFXMix": "Audio SFX Mix (efeitos por instante)", "ZoomPunch": "Zoom Punch (por tempo, com upscale)"}
+class AudioSlice:
+    """Fatia o AUDIO: comeca em 'inicio' (s) e dura 'duracao' (s); completa com silencio se passar do fim. Saida mono."""
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {
+            "audio": ("AUDIO",),
+            "inicio": ("FLOAT", {"default": 0.0, "min": 0.0, "max": 600.0, "step": 0.0001}),
+            "duracao": ("FLOAT", {"default": 7.48, "min": 0.04, "max": 600.0, "step": 0.0001}),
+        }}
+
+    RETURN_TYPES = ("AUDIO",)
+    RETURN_NAMES = ("AUDIO",)
+    FUNCTION = "run"
+    CATEGORY = "audio/utils"
+
+    def run(self, audio, inicio, duracao):
+        import torch
+        wav, sr = audio["waveform"], int(audio["sample_rate"])        # [B, C, T]
+        a = int(round(inicio * sr))
+        n = int(round(duracao * sr))
+        seg = wav[..., a:a + n]
+        if seg.shape[-1] < n:
+            seg = torch.nn.functional.pad(seg, (0, n - seg.shape[-1]))
+        seg = seg.mean(dim=1, keepdim=True)
+        return ({"waveform": seg, "sample_rate": sr},)
+
+
+class ConformFrames:
+    """Forca o lote de imagens a ter EXATAMENTE 'frames' quadros (mapeamento linear por indice, mantem a duracao total)."""
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {
+            "images": ("IMAGE",),
+            "frames": ("INT", {"default": 120, "min": 1, "max": 5000}),
+        }}
+
+    RETURN_TYPES = ("IMAGE",)
+    RETURN_NAMES = ("images",)
+    FUNCTION = "run"
+    CATEGORY = "image/batch"
+
+    def run(self, images, frames):
+        n = images.shape[0]
+        if n == frames:
+            return (images,)
+        idx = [min(int(i * n / frames), n - 1) for i in range(frames)]
+        return (images[idx],)
+
+
+NODE_CLASS_MAPPINGS = {"AudioToVideoFrames": AudioToVideoFrames, "ResampleFrames": ResampleFrames, "AudioSpeed": AudioSpeed, "AudioSFXMix": AudioSFXMix, "ZoomPunch": ZoomPunch, "AudioSlice": AudioSlice, "ConformFrames": ConformFrames}
+NODE_DISPLAY_NAME_MAPPINGS = {"AudioToVideoFrames": "Audio → Video Frames (4n+1)", "ResampleFrames": "Resample Frames (fps → fps)", "AudioSpeed": "Audio Speed (pitch preservado)", "AudioSFXMix": "Audio SFX Mix (efeitos por instante)", "ZoomPunch": "Zoom Punch (por tempo, com upscale)", "AudioSlice": "Audio Slice (inicio, duracao)", "ConformFrames": "Conform Frames (n exato)"}
