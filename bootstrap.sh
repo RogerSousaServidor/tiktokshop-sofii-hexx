@@ -19,6 +19,7 @@ $PY -m pip install -q scipy nvidia-npp sageattention
 $PY -m pip install -q "torchcodec==0.10.*" --no-deps
 $PY -m pip install -q "transformers==4.57.3"   # versao exigida pelo Qwen3-TTS (instalar por ultimo)
 $PY -m pip install -q "diffusers==0.32.2"   # versao do LatentSync; o diffusers mais novo exige huggingface-hub>=1.32 (incompativel com transformers 4.57.3) -> ImportError resolve_revision
+$PY -c "import diffusers, huggingface_hub, transformers as t; print('versoes: diffusers', diffusers.__version__, '| huggingface_hub', huggingface_hub.__version__, '| transformers', t.__version__)" || echo "ERRO: diffusers/huggingface_hub incompativeis (esperado: diffusers 0.32.2, huggingface_hub 0.36.x)"
 
 echo "== 3/5 patch LatentSync (wav via scipy + leitura de video via OpenCV) =="
 $PY - <<'PYEOF'
