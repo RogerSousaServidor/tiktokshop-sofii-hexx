@@ -18,6 +18,7 @@ $PY -m pip install -q -r $B/custom_nodes/ComfyUI-QwenTTS/requirements.txt
 $PY -m pip install -q scipy nvidia-npp sageattention
 $PY -m pip install -q "torchcodec==0.10.*" --no-deps
 $PY -m pip install -q "transformers==4.57.3"   # versao exigida pelo Qwen3-TTS (instalar por ultimo)
+$PY -m pip install -q "diffusers==0.32.2"   # versao do LatentSync; o diffusers mais novo exige huggingface-hub>=1.32 (incompativel com transformers 4.57.3) -> ImportError resolve_revision
 
 echo "== 3/5 patch LatentSync (wav via scipy + leitura de video via OpenCV) =="
 $PY - <<'PYEOF'
