@@ -1,8 +1,8 @@
 {
   "id": "wan22-t2v-foto-voz-lipsync",
   "revision": 1,
-  "last_node_id": 851,
-  "last_link_id": 695,
+  "last_node_id": 857,
+  "last_link_id": 701,
   "version": 0.4,
   "config": {},
   "extra": {
@@ -69,7 +69,7 @@
         -20,
         3740,
         1500,
-        640
+        740
       ],
       "color": "#8f3f8f",
       "font_size": 24,
@@ -898,7 +898,7 @@
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "WORKFLOW ÁUDIO COM CORTES — 30 s COMPLETO (pronto para postar)\n\nANTES DE RODAR:\n1. Coloque o áudio de referência da Sofii (Sofii_audio_novo.m4a) em ComfyUI/input/. A voz é gerada aqui dentro (3 blocos Qwen3 TTS, cada um ≤ 20 s) e acelerada 1,08x.\n2. Coloque os efeitos (whoosh.wav, pop.wav, notificacao.wav...) em ComfyUI/input/sfx/. O node 🔊 toca `corte_sfx` sozinho em todo corte de cena (a cada 7,5 s) e aceita linhas extras: \"tempo, arquivo, volume\", onde tempo = segundos, blocoN (início do bloco de voz N), ou fim. Ex.: bloco3+0.2, pop.wav, 0.6. Mantenha `speed` igual ao do AudioSpeed (1,08).\n3. Coloque UMA FOTO POR CENA nos 4 nodes 📸 (cena 1 sem produto; cenas 2-4 com produto) e ajuste o prompt de movimento de cada cena.\n4. Queue. Saída: 720x1280, 30 fps, com voz + efeitos. Legenda: aplicar no TikTok.\n\nRequer o custom node audio_frames atualizado (setup.py/bootstrap.sh baixam do GitHub).\n\n———— ENGLISH ————\nFULL 30 s PROFILE (ready to post)\n1. Put the Sofii reference audio (Sofii_audio_novo.m4a) in ComfyUI/input/. The voice is generated inside this workflow (3 Qwen3 TTS blocks, each ≤ 20 s) and sped up 1.08x.\n2. Put sound effects in ComfyUI/input/sfx/. The 🔊 node plays `corte_sfx` automatically at every scene cut (every 7.5 s) and accepts extra lines: \"time, file, volume\", where time = seconds, blockN (start of voice block N) or fim (end). E.g.: bloco3+0.2, pop.wav, 0.6. Keep `speed` equal to the AudioSpeed value (1.08).\n3. Put ONE PHOTO PER SCENE in the 4 📸 nodes (scene 1 no product; scenes 2-4 with product) and adjust each scene's motion prompt.\n4. Queue. Output: 720x1280, 30 fps, voice + effects. Captions: add in TikTok.\nRequires the updated audio_frames custom node (setup.py/bootstrap.sh fetch it from GitHub).\n\nLIP SYNC (grupo 5): LatentSync nas cenas 1, 2 e 4 (cena 3 = só o produto), com a fatia de voz de cada cena (0 s, 7,5625 s e 22,5625 s). Para desligar uma cena: selecione o node 👄 e Ctrl+B (bypass).\n\nLIP SYNC (group 5): LatentSync on scenes 1, 2 and 4 (scene 3 = product only) using each scene's voice slice. To disable a scene: select the 👄 node and press Ctrl+B (bypass)."
+        "WORKFLOW ÁUDIO COM CORTES — 30 s COMPLETO (pronto para postar)\n\nANTES DE RODAR:\n1. Coloque o áudio de referência da Sofii (Sofii_audio_novo.m4a) em ComfyUI/input/. A voz é gerada aqui dentro (3 blocos Qwen3 TTS, cada um ≤ 20 s) e acelerada 1,08x.\n2. Coloque os efeitos (whoosh.wav, pop.wav, notificacao.wav...) em ComfyUI/input/sfx/. O node 🔊 toca `corte_sfx` sozinho em todo corte de cena (a cada 7,5 s) e aceita linhas extras: \"tempo, arquivo, volume\", onde tempo = segundos, blocoN (início do bloco de voz N), ou fim. Ex.: bloco3+0.2, pop.wav, 0.6. Mantenha `speed` igual ao do AudioSpeed (1,08).\n3. Coloque UMA FOTO POR CENA nos 4 nodes 📸 (cena 1 sem produto; cenas 2-4 com produto) e ajuste o prompt de movimento de cada cena.\n4. Queue. Saída: 720x1280, 30 fps, com voz + efeitos. Legenda: aplicar no TikTok.\n\nRequer o custom node audio_frames atualizado (setup.py/bootstrap.sh baixam do GitHub).\n\n———— ENGLISH ————\nFULL 30 s PROFILE (ready to post)\n1. Put the Sofii reference audio (Sofii_audio_novo.m4a) in ComfyUI/input/. The voice is generated inside this workflow (3 Qwen3 TTS blocks, each ≤ 20 s) and sped up 1.08x.\n2. Put sound effects in ComfyUI/input/sfx/. The 🔊 node plays `corte_sfx` automatically at every scene cut (every 7.5 s) and accepts extra lines: \"time, file, volume\", where time = seconds, blockN (start of voice block N) or fim (end). E.g.: bloco3+0.2, pop.wav, 0.6. Keep `speed` equal to the AudioSpeed value (1.08).\n3. Put ONE PHOTO PER SCENE in the 4 📸 nodes (scene 1 no product; scenes 2-4 with product) and adjust each scene's motion prompt.\n4. Queue. Output: 720x1280, 30 fps, voice + effects. Captions: add in TikTok.\nRequires the updated audio_frames custom node (setup.py/bootstrap.sh fetch it from GitHub).\n\nLIP SYNC (grupo 5; o LatentSync só processa blocos de 16 quadros, por isso cada cena é completada até 192 quadros e depois cortada): LatentSync nas cenas 1, 2 e 4 (cena 3 = só o produto), com a fatia de voz de cada cena (0 s, 7,5625 s e 22,5625 s). Para desligar uma cena: selecione o node 👄 e Ctrl+B (bypass).\n\nLIP SYNC (group 5): LatentSync on scenes 1, 2 and 4 (scene 3 = product only) using each scene's voice slice. To disable a scene: select the 👄 node and press Ctrl+B (bypass)."
       ]
     },
     {
@@ -2855,7 +2855,7 @@
     {
       "id": 840,
       "type": "AudioSlice",
-      "title": "🎙️ VOZ CENA 2 — fatia a partir de 7.5625 s (7,48 s)",
+      "title": "🎙️ VOZ CENA 2 — fatia a partir de 7.5625 s (7,68 s = 192 quadros)",
       "pos": [
         0,
         3800
@@ -2891,7 +2891,7 @@
       },
       "widgets_values": [
         7.5625,
-        7.48
+        7.68
       ]
     },
     {
@@ -2956,7 +2956,7 @@
         {
           "name": "images",
           "type": "IMAGE",
-          "link": 683
+          "link": 698
         },
         {
           "name": "audio",
@@ -3003,7 +3003,7 @@
         {
           "name": "images",
           "type": "IMAGE",
-          "link": 685
+          "link": 699
         }
       ],
       "outputs": [
@@ -3026,7 +3026,7 @@
     {
       "id": 844,
       "type": "AudioSlice",
-      "title": "🎙️ VOZ CENA 4 — fatia a partir de 22.5625 s (7,48 s)",
+      "title": "🎙️ VOZ CENA 4 — fatia a partir de 22.5625 s (7,68 s = 192 quadros)",
       "pos": [
         0,
         4000
@@ -3062,7 +3062,7 @@
       },
       "widgets_values": [
         22.5625,
-        7.48
+        7.68
       ]
     },
     {
@@ -3127,7 +3127,7 @@
         {
           "name": "images",
           "type": "IMAGE",
-          "link": 688
+          "link": 700
         },
         {
           "name": "audio",
@@ -3174,7 +3174,7 @@
         {
           "name": "images",
           "type": "IMAGE",
-          "link": 690
+          "link": 701
         }
       ],
       "outputs": [
@@ -3197,7 +3197,7 @@
     {
       "id": 848,
       "type": "AudioSlice",
-      "title": "🎙️ VOZ CENA 1 — fatia a partir de 0 s (7,56 s)",
+      "title": "🎙️ VOZ CENA 1 — fatia a partir de 0 s (7,68 s = 192 quadros)",
       "pos": [
         0,
         4200
@@ -3233,7 +3233,7 @@
       },
       "widgets_values": [
         0.0,
-        7.56
+        7.68
       ]
     },
     {
@@ -3298,7 +3298,7 @@
         {
           "name": "images",
           "type": "IMAGE",
-          "link": 693
+          "link": 696
         },
         {
           "name": "audio",
@@ -3345,7 +3345,7 @@
         {
           "name": "images",
           "type": "IMAGE",
-          "link": 695
+          "link": 697
         }
       ],
       "outputs": [
@@ -3363,6 +3363,255 @@
       },
       "widgets_values": [
         121
+      ]
+    },
+    {
+      "id": 852,
+      "type": "PadFrames",
+      "title": "➕ completa até 192 quadros (LatentSync usa blocos de 16)",
+      "pos": [
+        360,
+        4300
+      ],
+      "size": [
+        300,
+        80
+      ],
+      "color": "#2a4a4a",
+      "bgcolor": "#0a2a2a",
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 693
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            696
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PadFrames"
+      },
+      "widgets_values": [
+        192
+      ]
+    },
+    {
+      "id": 853,
+      "type": "ImageFromBatch",
+      "title": "✂️ tira o excesso (fica com 189 quadros)",
+      "pos": [
+        1060,
+        4300
+      ],
+      "size": [
+        300,
+        100
+      ],
+      "color": "#2a4a4a",
+      "bgcolor": "#0a2a2a",
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 695
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            697
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageFromBatch"
+      },
+      "widgets_values": [
+        0,
+        189
+      ]
+    },
+    {
+      "id": 854,
+      "type": "PadFrames",
+      "title": "➕ completa até 192 quadros (LatentSync usa blocos de 16)",
+      "pos": [
+        360,
+        3900
+      ],
+      "size": [
+        300,
+        80
+      ],
+      "color": "#2a4a4a",
+      "bgcolor": "#0a2a2a",
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 683
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            698
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PadFrames"
+      },
+      "widgets_values": [
+        192
+      ]
+    },
+    {
+      "id": 855,
+      "type": "ImageFromBatch",
+      "title": "✂️ tira o excesso (fica com 187 quadros)",
+      "pos": [
+        1060,
+        3900
+      ],
+      "size": [
+        300,
+        100
+      ],
+      "color": "#2a4a4a",
+      "bgcolor": "#0a2a2a",
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 685
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            699
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageFromBatch"
+      },
+      "widgets_values": [
+        0,
+        187
+      ]
+    },
+    {
+      "id": 856,
+      "type": "PadFrames",
+      "title": "➕ completa até 192 quadros (LatentSync usa blocos de 16)",
+      "pos": [
+        360,
+        4100
+      ],
+      "size": [
+        300,
+        80
+      ],
+      "color": "#2a4a4a",
+      "bgcolor": "#0a2a2a",
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 688
+        }
+      ],
+      "outputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            700
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PadFrames"
+      },
+      "widgets_values": [
+        192
+      ]
+    },
+    {
+      "id": 857,
+      "type": "ImageFromBatch",
+      "title": "✂️ tira o excesso (fica com 187 quadros)",
+      "pos": [
+        1060,
+        4100
+      ],
+      "size": [
+        300,
+        100
+      ],
+      "color": "#2a4a4a",
+      "bgcolor": "#0a2a2a",
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 690
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            701
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageFromBatch"
+      },
+      "widgets_values": [
+        0,
+        187
       ]
     }
   ],
@@ -4211,7 +4460,7 @@
       683,
       841,
       0,
-      842,
+      854,
       0,
       "IMAGE"
     ],
@@ -4227,7 +4476,7 @@
       685,
       842,
       0,
-      843,
+      855,
       0,
       "IMAGE"
     ],
@@ -4251,7 +4500,7 @@
       688,
       845,
       0,
-      846,
+      856,
       0,
       "IMAGE"
     ],
@@ -4267,7 +4516,7 @@
       690,
       846,
       0,
-      847,
+      857,
       0,
       "IMAGE"
     ],
@@ -4291,7 +4540,7 @@
       693,
       849,
       0,
-      850,
+      852,
       0,
       "IMAGE"
     ],
@@ -4307,7 +4556,55 @@
       695,
       850,
       0,
+      853,
+      0,
+      "IMAGE"
+    ],
+    [
+      696,
+      852,
+      0,
+      850,
+      0,
+      "IMAGE"
+    ],
+    [
+      697,
+      853,
+      0,
       851,
+      0,
+      "IMAGE"
+    ],
+    [
+      698,
+      854,
+      0,
+      842,
+      0,
+      "IMAGE"
+    ],
+    [
+      699,
+      855,
+      0,
+      843,
+      0,
+      "IMAGE"
+    ],
+    [
+      700,
+      856,
+      0,
+      846,
+      0,
+      "IMAGE"
+    ],
+    [
+      701,
+      857,
+      0,
+      847,
       0,
       "IMAGE"
     ]

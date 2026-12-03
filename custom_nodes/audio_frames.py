@@ -334,5 +334,28 @@ class ConformFrames:
         return (images[idx],)
 
 
-NODE_CLASS_MAPPINGS = {"AudioToVideoFrames": AudioToVideoFrames, "ResampleFrames": ResampleFrames, "AudioSpeed": AudioSpeed, "AudioSFXMix": AudioSFXMix, "ZoomPunch": ZoomPunch, "AudioSlice": AudioSlice, "ConformFrames": ConformFrames}
-NODE_DISPLAY_NAME_MAPPINGS = {"AudioToVideoFrames": "Audio → Video Frames (4n+1)", "ResampleFrames": "Resample Frames (fps → fps)", "AudioSpeed": "Audio Speed (pitch preservado)", "AudioSFXMix": "Audio SFX Mix (efeitos por instante)", "ZoomPunch": "Zoom Punch (por tempo, com upscale)", "AudioSlice": "Audio Slice (inicio, duracao)", "ConformFrames": "Conform Frames (n exato)"}
+class PadFrames:
+    """Completa o lote ate 'total' quadros repetindo o ultimo (usado p/ o LatentSync, que so processa blocos de 16 quadros)."""
+
+    @classmethod
+    def INPUT_TYPES(cls):
+        return {"required": {
+            "images": ("IMAGE",),
+            "total": ("INT", {"default": 192, "min": 1, "max": 5000}),
+        }}
+
+    RETURN_TYPES = ("IMAGE",)
+    RETURN_NAMES = ("images",)
+    FUNCTION = "run"
+    CATEGORY = "image/batch"
+
+    def run(self, images, total):
+        import torch
+        n = images.shape[0]
+        if n >= total:
+            return (images,)
+        return (torch.cat([images, images[-1:].expand(total - n, -1, -1, -1)], dim=0),)
+
+
+NODE_CLASS_MAPPINGS = {"AudioToVideoFrames": AudioToVideoFrames, "ResampleFrames": ResampleFrames, "AudioSpeed": AudioSpeed, "AudioSFXMix": AudioSFXMix, "ZoomPunch": ZoomPunch, "AudioSlice": AudioSlice, "ConformFrames": ConformFrames, "PadFrames": PadFrames}
+NODE_DISPLAY_NAME_MAPPINGS = {"AudioToVideoFrames": "Audio → Video Frames (4n+1)", "ResampleFrames": "Resample Frames (fps → fps)", "AudioSpeed": "Audio Speed (pitch preservado)", "AudioSFXMix": "Audio SFX Mix (efeitos por instante)", "ZoomPunch": "Zoom Punch (por tempo, com upscale)", "AudioSlice": "Audio Slice (inicio, duracao)", "ConformFrames": "Conform Frames (n exato)", "PadFrames": "Pad Frames (repete o ultimo)"}
