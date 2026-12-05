@@ -898,7 +898,7 @@
       "outputs": [],
       "properties": {},
       "widgets_values": [
-        "WORKFLOW ÁUDIO COM CORTES — 30 s COMPLETO (pronto para postar)\n\nANTES DE RODAR:\n1. Coloque o áudio de referência da Sofii (Sofii_audio_novo.m4a) em ComfyUI/input/. A voz é gerada aqui dentro (3 blocos Qwen3 TTS, cada um ≤ 20 s) e acelerada 1,08x.\n2. Coloque os efeitos (whoosh.wav, pop.wav, notificacao.wav...) em ComfyUI/input/sfx/. O node 🔊 toca `corte_sfx` sozinho em todo corte de cena (a cada 7,5 s) e aceita linhas extras: \"tempo, arquivo, volume\", onde tempo = segundos, blocoN (início do bloco de voz N), ou fim. Ex.: bloco3+0.2, pop.wav, 0.6. Mantenha `speed` igual ao do AudioSpeed (1,08).\n3. Coloque UMA FOTO POR CENA nos 4 nodes 📸 (cena 1 sem produto; cenas 2-4 com produto) e ajuste o prompt de movimento de cada cena.\n4. Queue. Saída: 720x1280, 30 fps, com voz + efeitos. Legenda: aplicar no TikTok.\n\nRequer o custom node audio_frames atualizado (setup.py/bootstrap.sh baixam do GitHub).\n\n———— ENGLISH ————\nFULL 30 s PROFILE (ready to post)\n1. Put the Sofii reference audio (Sofii_audio_novo.m4a) in ComfyUI/input/. The voice is generated inside this workflow (3 Qwen3 TTS blocks, each ≤ 20 s) and sped up 1.08x.\n2. Put sound effects in ComfyUI/input/sfx/. The 🔊 node plays `corte_sfx` automatically at every scene cut (every 7.5 s) and accepts extra lines: \"time, file, volume\", where time = seconds, blockN (start of voice block N) or fim (end). E.g.: bloco3+0.2, pop.wav, 0.6. Keep `speed` equal to the AudioSpeed value (1.08).\n3. Put ONE PHOTO PER SCENE in the 4 📸 nodes (scene 1 no product; scenes 2-4 with product) and adjust each scene's motion prompt.\n4. Queue. Output: 720x1280, 30 fps, voice + effects. Captions: add in TikTok.\nRequires the updated audio_frames custom node (setup.py/bootstrap.sh fetch it from GitHub).\n\nLIP SYNC (grupo 5; o LatentSync só processa blocos de 16 quadros, por isso cada cena é completada até 192 quadros e depois cortada): LatentSync nas cenas 1, 2 e 4 (cena 3 = só o produto), com a fatia de voz de cada cena (0 s, 7,5625 s e 22,5625 s). Para desligar uma cena: selecione o node 👄 e Ctrl+B (bypass).\n\nLIP SYNC (group 5): LatentSync on scenes 1, 2 and 4 (scene 3 = product only) using each scene's voice slice. To disable a scene: select the 👄 node and press Ctrl+B (bypass)."
+        "WORKFLOW ÁUDIO COM CORTES — 30 s COMPLETO (pronto para postar)\n\nANTES DE RODAR:\n1. Coloque o áudio de referência da Sofii (Sofii_audio_novo.m4a) em ComfyUI/input/. A voz é gerada aqui dentro (3 blocos Qwen3 TTS, cada um ≤ 20 s) e acelerada 1,08x.\n2. Coloque os efeitos (whoosh.wav, pop.wav, notificacao.wav...) em ComfyUI/input/sfx/. O node 🔊 toca `corte_sfx` sozinho em todo corte de cena (a cada 7,5 s) e aceita linhas extras: \"tempo, arquivo, volume\", onde tempo = segundos, blocoN (início do bloco de voz N), ou fim. Ex.: bloco3+0.2, pop.wav, 0.6. Mantenha `speed` igual ao do AudioSpeed (1,08).\n3. Coloque UMA FOTO POR CENA nos 4 nodes 📸 (cena 1 sem produto; cenas 2-4 com produto) e ajuste o prompt de movimento de cada cena.\n4. Queue. Saída: 720x1280, 30 fps, com voz + efeitos. Legenda: aplicar no TikTok.\n\nRequer o custom node audio_frames atualizado (setup.py/bootstrap.sh baixam do GitHub).\n\n———— ENGLISH ————\nFULL 30 s PROFILE (ready to post)\n1. Put the Sofii reference audio (Sofii_audio_novo.m4a) in ComfyUI/input/. The voice is generated inside this workflow (3 Qwen3 TTS blocks, each ≤ 20 s) and sped up 1.08x.\n2. Put sound effects in ComfyUI/input/sfx/. The 🔊 node plays `corte_sfx` automatically at every scene cut (every 7.5 s) and accepts extra lines: \"time, file, volume\", where time = seconds, blockN (start of voice block N) or fim (end). E.g.: bloco3+0.2, pop.wav, 0.6. Keep `speed` equal to the AudioSpeed value (1.08).\n3. Put ONE PHOTO PER SCENE in the 4 📸 nodes (scene 1 no product; scenes 2-4 with product) and adjust each scene's motion prompt.\n4. Queue. Output: 720x1280, 30 fps, voice + effects. Captions: add in TikTok.\nRequires the updated audio_frames custom node (setup.py/bootstrap.sh fetch it from GitHub).\n\nLIP SYNC (grupo 5; o LatentSync só processa blocos de 16 quadros, por isso cada cena é completada até 208 quadros e depois cortada): LatentSync nas cenas 1, 2 e 4 (cena 3 = só o produto), com a fatia de voz de cada cena (0 s, 7,5625 s e 22,5625 s). Para desligar uma cena: selecione o node 👄 e Ctrl+B (bypass).\n\nLIP SYNC (group 5): LatentSync on scenes 1, 2 and 4 (scene 3 = product only) using each scene's voice slice. To disable a scene: select the 👄 node and press Ctrl+B (bypass)."
       ]
     },
     {
@@ -2855,7 +2855,7 @@
     {
       "id": 840,
       "type": "AudioSlice",
-      "title": "🎙️ VOZ CENA 2 — fatia a partir de 7.5625 s (7,68 s = 192 quadros)",
+      "title": "🎙️ VOZ CENA 2 — fatia a partir de 7.5625 s (8,32 s = 208 quadros)",
       "pos": [
         0,
         3800
@@ -2891,7 +2891,7 @@
       },
       "widgets_values": [
         7.5625,
-        7.68
+        8.32
       ]
     },
     {
@@ -3026,7 +3026,7 @@
     {
       "id": 844,
       "type": "AudioSlice",
-      "title": "🎙️ VOZ CENA 4 — fatia a partir de 22.5625 s (7,68 s = 192 quadros)",
+      "title": "🎙️ VOZ CENA 4 — fatia a partir de 22.5625 s (8,32 s = 208 quadros)",
       "pos": [
         0,
         4000
@@ -3062,7 +3062,7 @@
       },
       "widgets_values": [
         22.5625,
-        7.68
+        8.32
       ]
     },
     {
@@ -3197,7 +3197,7 @@
     {
       "id": 848,
       "type": "AudioSlice",
-      "title": "🎙️ VOZ CENA 1 — fatia a partir de 0 s (7,68 s = 192 quadros)",
+      "title": "🎙️ VOZ CENA 1 — fatia a partir de 0 s (8,32 s = 208 quadros)",
       "pos": [
         0,
         4200
@@ -3233,7 +3233,7 @@
       },
       "widgets_values": [
         0.0,
-        7.68
+        8.32
       ]
     },
     {
@@ -3368,7 +3368,7 @@
     {
       "id": 852,
       "type": "PadFrames",
-      "title": "➕ completa até 192 quadros (LatentSync usa blocos de 16)",
+      "title": "➕ completa até 208 quadros (13 blocos de 16; folga p/ o LatentSync)",
       "pos": [
         360,
         4300
@@ -3403,7 +3403,7 @@
         "Node name for S&R": "PadFrames"
       },
       "widgets_values": [
-        192
+        208
       ]
     },
     {
@@ -3451,7 +3451,7 @@
     {
       "id": 854,
       "type": "PadFrames",
-      "title": "➕ completa até 192 quadros (LatentSync usa blocos de 16)",
+      "title": "➕ completa até 208 quadros (13 blocos de 16; folga p/ o LatentSync)",
       "pos": [
         360,
         3900
@@ -3486,7 +3486,7 @@
         "Node name for S&R": "PadFrames"
       },
       "widgets_values": [
-        192
+        208
       ]
     },
     {
@@ -3534,7 +3534,7 @@
     {
       "id": 856,
       "type": "PadFrames",
-      "title": "➕ completa até 192 quadros (LatentSync usa blocos de 16)",
+      "title": "➕ completa até 208 quadros (13 blocos de 16; folga p/ o LatentSync)",
       "pos": [
         360,
         4100
@@ -3569,7 +3569,7 @@
         "Node name for S&R": "PadFrames"
       },
       "widgets_values": [
-        192
+        208
       ]
     },
     {
