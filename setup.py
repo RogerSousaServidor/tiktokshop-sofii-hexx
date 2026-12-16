@@ -117,6 +117,7 @@ MODELS = [
 
 # ── LISTA DE WORKFLOWS ────────────────────────────────────────
 WORKFLOWS = [
+    {"name": "Sophie Workflow atualizado.json", "url": f"{RAW}/Sophie%20Workflow%20atualizado.json", "desc": "SOFII 30 s, 4 cenas (Wan 2.2 + Qwen3 TTS + LatentSync)"},
     {"name": "1B_divulgacao_produto_SEM_referencia.json", "url": f"{RAW}/1B_divulgacao_produto_SEM_referencia.json", "desc": "Divulgação SEM referência"},
     {"name": "30s_foto_por_cena.json", "url": f"{RAW}/30s_foto_por_cena.json", "desc": "30 s: voz Qwen + efeitos + 1 foto e 1 prompt por cena (720x1280, 30 fps)"},
     {"name": "wan22_t2v_foto_voz.json", "url": f"{RAW}/wan22_t2v_foto_voz.json", "desc": "T2V + foto + voz Qwen3 TTS + LipSync (30 s)"},
