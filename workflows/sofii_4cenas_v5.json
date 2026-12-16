@@ -3026,7 +3026,7 @@
     {
       "id": 840,
       "type": "AudioSlice",
-      "title": "🎙️ VOZ CENA 2 — fatia a partir de 7.7425 s (c/ atraso) (8,32 s = 208 quadros)",
+      "title": "🎙️ VOZ CENA 2 — fatia a partir de 7.5625 s (8,32 s = 208 quadros)",
       "pos": [
         -30.496416054716065,
         829.9999999999991
@@ -3061,7 +3061,7 @@
         "Node name for S&R": "AudioSlice"
       },
       "widgets_values": [
-        7.7425,
+        7.5625,
         8.32
       ]
     },
@@ -3197,7 +3197,7 @@
     {
       "id": 844,
       "type": "AudioSlice",
-      "title": "🎙️ VOZ CENA 4 — fatia a partir de 22.7425 s (c/ atraso) (8,32 s = 208 quadros)",
+      "title": "🎙️ VOZ CENA 4 — fatia a partir de 22.5625 s (8,32 s = 208 quadros)",
       "pos": [
         -30.496416054716065,
         1029.9999999999998
@@ -3232,7 +3232,7 @@
         "Node name for S&R": "AudioSlice"
       },
       "widgets_values": [
-        22.7425,
+        22.5625,
         8.32
       ]
     },
@@ -3368,7 +3368,7 @@
     {
       "id": 848,
       "type": "AudioSlice",
-      "title": "🎙️ VOZ CENA 1 — fatia a partir de 0.18 s (c/ atraso) (8,32 s = 208 quadros)",
+      "title": "🎙️ VOZ CENA 1 — fatia a partir de 0 s (8,32 s = 208 quadros)",
       "pos": [
         -30.496416054716065,
         1229.9999999999989
@@ -3403,7 +3403,7 @@
         "Node name for S&R": "AudioSlice"
       },
       "widgets_values": [
-        0.18,
+        0,
         8.32
       ]
     },
