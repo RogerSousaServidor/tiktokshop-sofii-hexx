@@ -2351,7 +2351,7 @@
         "Node name for S&R": "AudioSFXMix"
       },
       "widgets_values": [
-        "# tempo (s) ou blocoN(+/-s) ou fim(+/-s), arquivo, volume\n# whoosh: pico em +0.30 s do inicio -> inicio = corte - 0.30 (cortes em 7.5625 / 15.0625 / 22.5625)\n0.0, whoosh.wav, 0.5\n7.2625, whoosh.wav, 0.5\n7.5625, pop.wav, 0.6\n14.7625, whoosh.wav, 0.5\n22.2625, whoosh.wav, 0.5\nbloco3, notificacao.wav, 0.6",
+        "# tempo (s) ou blocoN(+/-s) ou fim(+/-s), arquivo, volume\n# whoosh: pico em +0.30 s do inicio -> inicio = corte - 0.30 (cortes em 7.5625 / 15.0625 / 22.5625)\n3.0, pop.wav, 0.5\n7.2625, whoosh.wav, 0.5\n7.5625, pop.wav, 0.6\n14.7625, whoosh.wav, 0.5\n22.2625, whoosh.wav, 0.5\nbloco3, notificacao.wav, 0.6",
         1.07,
         "",
         0,
@@ -2675,7 +2675,7 @@
         "Node name for S&R": "AILab_Qwen3TTSVoiceClone"
       },
       "widgets_values": [
-        "Sabe aquela história de começar o ano e desistir no meio? A culpa não é só sua. Eu sou uma modelo gerada por inteligência artificial.",
+        "Ninguém te conta isso depois dos 35. Sabe aquela história de começar o ano e desistir no meio? A culpa não é só sua. Eu sou uma modelo gerada por inteligência artificial.",
         "1.7B",
         "Portuguese",
         "",
@@ -2896,7 +2896,7 @@
     {
       "id": 362,
       "type": "AudioSpeed",
-      "title": "⏩ Acelera fala (pitch preservado) — 1.08x",
+      "title": "⏩ Acelera fala (pitch preservado) — 1.07x",
       "pos": [
         279.79648512907113,
         323.9999999999997
@@ -2923,10 +2923,7 @@
           "type": "AUDIO",
           "slot_index": 0,
           "links": [
-            677,
-            681,
-            686,
-            691
+            677
           ]
         }
       ],
@@ -3029,7 +3026,7 @@
     {
       "id": 840,
       "type": "AudioSlice",
-      "title": "🎙️ VOZ CENA 2 — fatia a partir de 7.5625 s (8,32 s = 208 quadros)",
+      "title": "🎙️ VOZ CENA 2 — fatia a partir de 7.7425 s (c/ atraso) (8,32 s = 208 quadros)",
       "pos": [
         -30.496416054716065,
         829.9999999999991
@@ -3064,7 +3061,7 @@
         "Node name for S&R": "AudioSlice"
       },
       "widgets_values": [
-        7.5625,
+        7.7425,
         8.32
       ]
     },
@@ -3200,7 +3197,7 @@
     {
       "id": 844,
       "type": "AudioSlice",
-      "title": "🎙️ VOZ CENA 4 — fatia a partir de 22.5625 s (8,32 s = 208 quadros)",
+      "title": "🎙️ VOZ CENA 4 — fatia a partir de 22.7425 s (c/ atraso) (8,32 s = 208 quadros)",
       "pos": [
         -30.496416054716065,
         1029.9999999999998
@@ -3235,7 +3232,7 @@
         "Node name for S&R": "AudioSlice"
       },
       "widgets_values": [
-        22.5625,
+        22.7425,
         8.32
       ]
     },
@@ -3371,7 +3368,7 @@
     {
       "id": 848,
       "type": "AudioSlice",
-      "title": "🎙️ VOZ CENA 1 — fatia a partir de 0 s (8,32 s = 208 quadros)",
+      "title": "🎙️ VOZ CENA 1 — fatia a partir de 0.18 s (c/ atraso) (8,32 s = 208 quadros)",
       "pos": [
         -30.496416054716065,
         1229.9999999999989
@@ -3406,7 +3403,7 @@
         "Node name for S&R": "AudioSlice"
       },
       "widgets_values": [
-        0,
+        0.18,
         8.32
       ]
     },
@@ -4006,7 +4003,10 @@
           "type": "AUDIO",
           "slot_index": 0,
           "links": [
-            706
+            706,
+            681,
+            686,
+            691
           ]
         }
       ],
@@ -4526,7 +4526,7 @@
     ],
     [
       681,
-      362,
+      862,
       0,
       840,
       0,
@@ -4566,7 +4566,7 @@
     ],
     [
       686,
-      362,
+      862,
       0,
       844,
       0,
@@ -4606,7 +4606,7 @@
     ],
     [
       691,
-      362,
+      862,
       0,
       848,
       0,
